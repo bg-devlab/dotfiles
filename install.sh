@@ -10,7 +10,7 @@ PACKAGES=(
 )
 
 # Add your stow folder names here
-STOW_FOLDERS=("hypr-user" "waybar-user" "nvim")
+STOW_FOLDERS=("gtk" "hypr")
 
 DOTFILES_DIR="$HOME/dotfiles"
 
