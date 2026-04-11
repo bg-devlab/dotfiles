@@ -1,4 +1,4 @@
-#!/bin/bash
+i#!/bin/bash
 
 # --- 1. SETTINGS & PACKAGES ---
 # Add any packages you want to install via yay/pacman
@@ -9,18 +9,37 @@ PACKAGES=(
     "stow"
 )
 
-# Add your stow folder names here
-STOW_FOLDERS=("gtk" "hypr")
+# List of Omarchy defaults packages to remove permanently
+UNWANTED_PACKAGES=(
+    "spotify-launcher"
+    "1password"
+    "signal-desktop"
+)
+
+# List of stow folder names for symlinking
+STOW_FOLDERS=("gtk" "hypr" "waybar")
 
 DOTFILES_DIR="$HOME/dotfiles"
 
-# --- 2. INSTALL SOFTWARE ---
+# --- 2. CLEANUP UNWANTED OMARCHY DEFAULTS ---
+echo "Checking for unwanted Omarchy defaults..."
+for pkg in "${UNWANTED_PACKAGES[@]}"; do
+    if pacman -Qi "$pkg" &> /dev/null; then
+        echo "  [Removing] $pkg..."
+        # Using omarchy-pkg-drop is cleaner than pacman -R for Omarchy apps
+        omarchy-pkg-drop "$pkg"
+    else
+        echo "  [Skip] $pkg is not installed."
+    fi
+done
+
+# --- 3. INSTALL SOFTWARE ---
 echo "Updating system and installing packages..."
 # --needed ensures we don't reinstall what's already there
 # --noconfirm skips the 'Y/n' prompts for automation
 yay -S --needed --noconfirm "${PACKAGES[@]}"
 
-# --- 3. BACKUP & STOW ---
+# --- 4. BACKUP & STOW ---
 echo "Starting backup and symlinking..."
 
 for folder in "${STOW_FOLDERS[@]}"; do
@@ -62,7 +81,7 @@ for folder in "${STOW_FOLDERS[@]}"; do
     echo "   [Done] $folder stowed successfully."
 done
 
-# --- 4. SYSTEM DEFAULTS ---
+# --- 5. SYSTEM DEFAULTS ---
 echo "Finalising system settings..."
 xdg-settings set default-web-browser firefox.desktop
 
