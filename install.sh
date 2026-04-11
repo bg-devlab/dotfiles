@@ -6,18 +6,19 @@ PACKAGES=(
     "firefox"
     "bibata-cursor-theme-bin"
     "nwg-look"
+    "bitwarden"
     "stow"
 )
 
 # List of Omarchy defaults packages to remove permanently
 UNWANTED_PACKAGES=(
-    "spotify-launcher"
-    "1password"
-    "signal-desktop"
+    "spotify"
+    "1password-beta"
+    "1password-cli"
 )
 
 # List of stow folder names for symlinking
-STOW_FOLDERS=("gtk" "hypr" "waybar")
+STOW_FOLDERS=("gtk" "hypr" "waybar" "bash" "starship")
 
 DOTFILES_DIR="$HOME/dotfiles"
 
@@ -88,4 +89,4 @@ xdg-settings set default-web-browser firefox.desktop
 echo "--------------------------------------------------"
 echo "Dotfiles are now symlinked."
 echo "Original Omarchy files were renamed to .bak where conflicts occurred."
-echo "Restart Hyprland to see changes."
+echo "*** ALL DONE : now run 'reload' then restart Hyprland to apply changes ***"
